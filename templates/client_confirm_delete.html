@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Удалить клиента | Tunuk Spa{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+<style>.deletePage{padding:60px 5vw}.deleteActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}</style>
+{% endblock %}
+
+{% block content %}
+<main class="page deletePage">
+  <section class="bookingCard glow-card" style="max-width:720px;margin:0 auto;">
+    <h1 class="h2">Удалить клиента?</h1>
+    <p class="sub">Вы действительно хотите удалить клиента <strong>{{ client.full_name }}</strong>?</p>
+    <p class="sub">Телефон: {{ client.phone }}</p>
+
+    <form method="post" class="deleteActions">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--gold">Да, удалить</button>
+      <a href="{% url 'client_list' %}" class="btn btn--ghost">Отмена</a>
+    </form>
+  </section>
+</main>
+{% endblock %}

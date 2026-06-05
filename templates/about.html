@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О центре | Tunuk Spa{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/menu.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__wrap">
+      <p class="badge">Tunuk Spa Center • Premium Wellness</p>
+      <h1 class="hero__title">{{ page_texts.hero.title }}</h1>
+      <p class="hero__subtitle">{{ page_texts.hero.subtitle }}</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold btn--cta" href="#gallery">Смотреть фото</a>
+        <a class="btn btn--ghost" href="{% url 'booking' %}">Записаться</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section aboutRow reveal reveal-left">
+    <div class="aboutText">
+      <div class="head">
+        <h2 class="head__title">{{ about_content.history_title }}</h2>
+        <div class="head__line"></div>
+      </div>
+      <div class="card"><p>{{ about_content.history_text }}</p></div>
+    </div>
+    <div class="aboutImage"><img src="{% static 'img/about-history.jpg' %}" alt="История Tunuk Spa Center"></div>
+  </section>
+
+  <section class="section aboutRow aboutRow--reverse reveal reveal-right">
+    <div class="aboutText">
+      <div class="head">
+        <h2 class="head__title">{{ about_content.mission_title }}</h2>
+        <div class="head__line"></div>
+      </div>
+      <div class="card"><p>{{ about_content.mission_text }}</p></div>
+    </div>
+    <div class="aboutImage"><img src="{% static 'img/about-mission.jpg' %}" alt="Миссия Tunuk Spa Center"></div>
+  </section>
+
+  <section class="section aboutGallery reveal reveal-up">
+    <div class="galleryRibbon">
+      <img src="{% static 'img/about-history.jpg' %}" alt="Интерьер Tunuk Spa">
+      <img src="{% static 'img/WhatsApp Image 2026-03-03 at 20.06.58.jpeg' %}" alt="SPA зона Tunuk Spa">
+      <img src="{% static 'img/2dfcbeac-25cf-40b7-b6fe-63e581a286b9.jpg' %}" alt="Логотип Tunuk Spa">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head">
+      <h2 class="head__title">{{ about_content.advantages_title }}</h2>
+      <div class="head__line"></div>
+    </div>
+
+    <div class="advantages advantages--rich reveal reveal-up">
+      <div class="adv-card adv-card--rich reveal reveal-zoom glow-card">
+        <img src="{% static 'img/about-history.jpg' %}" alt="Оборудование Tunuk Spa" class="adv-card__img">
+        <h3>{{ about_content.advantage_one_title }}</h3>
+        <p>{{ about_content.advantage_one_text }}</p>
+      </div>
+
+      <div class="adv-card adv-card--rich reveal reveal-zoom glow-card">
+        <img src="{% static 'img/WhatsApp Image 2026-03-03 at 20.06.58.jpeg' %}" alt="Специалисты Tunuk Spa" class="adv-card__img">
+        <h3>{{ about_content.advantage_two_title }}</h3>
+        <p>{{ about_content.advantage_two_text }}</p>
+      </div>
+
+      <div class="adv-card adv-card--rich reveal reveal-zoom glow-card">
+        <img src="{% static 'img/about-mission.jpg' %}" alt="Комфортная SPA-зона" class="adv-card__img">
+        <h3>{{ about_content.advantage_three_title }}</h3>
+        <p>{{ about_content.advantage_three_text }}</p>
+      </div>
+
+      <div class="adv-card adv-card--rich reveal reveal-zoom glow-card">
+        <img src="{% static 'img/2dfcbeac-25cf-40b7-b6fe-63e581a286b9.jpg' %}" alt="Локация Tunuk Spa" class="adv-card__img">
+        <h3>{{ about_content.advantage_four_title }}</h3>
+        <p>{{ about_content.advantage_four_text }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="head">
+      <h2 class="head__title">Фото помещений</h2>
+      <div class="head__line"></div>
+    </div>
+    <div class="galleryGrid">
+      {% for image in gallery_images %}
+        <button type="button" class="galleryItem reveal reveal-zoom" onclick="openLightbox({{ forloop.counter0 }})" aria-label="Открыть фото {{ forloop.counter }}">
+          <img src="{{ image.image.url }}" data-full="{{ image.image.url }}" alt="{{ image.title|default:'Фото Tunuk Spa Center' }}" class="galleryThumb">
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightboxClose" onclick="closeLightbox()">✕</button>
+    <button type="button" class="lightboxPrev" onclick="changeSlide(-1)">❮</button>
+    <img id="lightboxImage" class="lightboxImage" src="" alt="Фото Tunuk Spa Center">
+    <button type="button" class="lightboxNext" onclick="changeSlide(1)">❯</button>
+  </div>
+</main>
+
+<script>
+  const galleryImages = Array.from(document.querySelectorAll(".galleryThumb")).map(img => img.dataset.full);
+  let currentSlide = 0;
+  function openLightbox(index){currentSlide=index;const lightbox=document.getElementById("lightbox");const lightboxImage=document.getElementById("lightboxImage");lightboxImage.src=galleryImages[currentSlide];lightbox.style.display="flex";document.body.style.overflow="hidden";}
+  function closeLightbox(){document.getElementById("lightbox").style.display="none";document.body.style.overflow="";}
+  function changeSlide(step){currentSlide+=step;if(currentSlide<0) currentSlide=galleryImages.length-1;if(currentSlide>=galleryImages.length) currentSlide=0;document.getElementById("lightboxImage").src=galleryImages[currentSlide];}
+  document.addEventListener("keydown", function(event){const lightbox=document.getElementById("lightbox");if(lightbox.style.display==="flex"){if(event.key==="Escape") closeLightbox();if(event.key==="ArrowLeft") changeSlide(-1);if(event.key==="ArrowRight") changeSlide(1);}});
+  document.getElementById("lightbox").addEventListener("click", function(e){if(e.target.id==="lightbox") closeLightbox();});
+</script>
+{% endblock %}

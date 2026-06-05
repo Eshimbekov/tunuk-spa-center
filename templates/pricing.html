@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Абонементы | Tunuk Spa{% endblock %}
+
+{% block extra_head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/pricing.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="hero reveal reveal-up">
+    <div class="hero__bg"></div>
+    <div class="hero__wrap">
+      <p class="badge">Абонементы • Цены • Пакеты</p>
+      <h1 class="hero__title">{{ page_texts.hero.title }}</h1>
+      <p class="hero__subtitle">{{ page_texts.hero.subtitle }}</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#plans">Смотреть тарифы</a>
+        <a class="btn btn--ghost" href="{% url 'booking' %}">Записаться</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal reveal-up" id="plans">
+    <div class="head">
+      <h2 class="head__title">Тарифные планы</h2>
+      <div class="head__line"></div>
+    </div>
+
+    <div class="plansGrid">
+      {% for membership in memberships %}
+      <article class="planCard reveal reveal-zoom glow-card {% if forloop.counter == 2 %}planCard--featured{% endif %}">
+        {% if forloop.counter == 2 %}
+        <div class="planBadge">Лучший выбор</div>
+        {% endif %}
+
+        <h3 class="planTitle">{{ membership.name }}</h3>
+
+        {% if membership.description %}
+        <p class="planDesc">{{ membership.description }}</p>
+        {% endif %}
+
+        <div class="planPrice">
+          <strong>{{ membership.price }} сом</strong>
+          <span>/ {{ membership.duration_days }} дней</span>
+        </div>
+
+        {% if membership.restrictions %}
+        <p class="planRestrictions">{{ membership.restrictions }}</p>
+        {% endif %}
+
+        {% if membership.services_text %}
+        <ul class="planFeatures">
+          {% for feature in membership.services_text %}
+          <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+        {% elif membership.included_services.all %}
+        <ul class="planFeatures">
+          {% for service in membership.included_services.all %}
+          <li>{{ service.title }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <a href="{% url 'booking' %}" class="btn btn--gold planBtn">Купить</a>
+      </article>
+      {% empty %}
+      <article class="emptyCard reveal reveal-up">
+        <h3>Пока нет тарифов</h3>
+        <p>Добавь абонементы в админке Django, и они появятся здесь.</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+ 
+</main>
+{% endblock %}

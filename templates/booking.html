@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Онлайн запись | Tunuk Spa{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="section bookingSection reveal reveal-up">
+    <div class="bookingLayout">
+      <div class="bookingCard reveal reveal-left glow-card">
+        <div class="section__head">
+          <h2 class="h2">{{ page_texts.hero.title }}</h2>
+          <p class="sub">{{ page_texts.hero.subtitle }}</p>
+        </div>
+
+        {% if form.errors %}
+        <div style="margin-bottom: 16px; padding: 14px; border-radius: 14px; background: rgba(255, 99, 99, 0.08); border: 1px solid rgba(255, 99, 99, 0.18); color: #8a2d2d;">
+          Пожалуйста, проверьте заполнение формы.
+        </div>
+        {% endif %}
+
+        <form method="post" class="bookingForm">
+          {% csrf_token %}
+
+          <div class="formGroup">
+            <label for="{{ form.service.id_for_label }}">Выберите услугу</label>
+            {{ form.service }}
+            {% if form.service.errors %}<small style="color:#c0392b;">{{ form.service.errors.0 }}</small>{% endif %}
+          </div>
+
+          <div class="formRow">
+            <div class="formGroup">
+              <label for="{{ form.date.id_for_label }}">Дата</label>
+              {{ form.date }}
+              {% if form.date.errors %}<small style="color:#c0392b;">{{ form.date.errors.0 }}</small>{% endif %}
+            </div>
+            <div class="formGroup">
+              <label for="{{ form.time.id_for_label }}">Время</label>
+              {{ form.time }}
+              {% if form.time.errors %}<small style="color:#c0392b;">{{ form.time.errors.0 }}</small>{% endif %}
+            </div>
+          </div>
+
+          <div class="formGroup">
+            <label for="{{ form.specialist.id_for_label }}">Специалист</label>
+            {{ form.specialist }}
+            {% if form.specialist.errors %}<small style="color:#c0392b;">{{ form.specialist.errors.0 }}</small>{% endif %}
+          </div>
+
+          <div class="formRow">
+            <div class="formGroup">
+              <label for="{{ form.full_name.id_for_label }}">Ваше имя</label>
+              {{ form.full_name }}
+              {% if form.full_name.errors %}<small style="color:#c0392b;">{{ form.full_name.errors.0 }}</small>{% endif %}
+            </div>
+            <div class="formGroup">
+              <label for="{{ form.phone.id_for_label }}">Телефон</label>
+              {{ form.phone }}
+              {% if form.phone.errors %}<small style="color:#c0392b;">{{ form.phone.errors.0 }}</small>{% endif %}
+            </div>
+          </div>
+
+          <div class="formGroup">
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}<small style="color:#c0392b;">{{ form.email.errors.0 }}</small>{% endif %}
+          </div>
+
+          <button type="submit" class="btn btn--gold bookingSubmit">Отправить заявку</button>
+        </form>
+      </div>
+
+      <aside class="bookingInfo reveal reveal-right glow-card">
+        <div class="bookingInfo__badge">Быстро и удобно</div>
+        <h3 class="bookingInfo__title">Запишитесь онлайн за пару минут</h3>
+        <p class="bookingInfo__text">Онлайн-запись помогает выбрать удобную услугу, время и специалиста без лишних звонков.</p>
+
+        <div class="bookingBenefits">
+          <div class="bookingBenefit"><span class="bookingBenefit__icon">✓</span><div><strong>Удобный выбор услуги</strong><p>Все основные направления доступны в одной форме.</p></div></div>
+          <div class="bookingBenefit"><span class="bookingBenefit__icon">✓</span><div><strong>Подходящее время</strong><p>Вы сами выбираете удобные дату и время посещения.</p></div></div>
+          <div class="bookingBenefit"><span class="bookingBenefit__icon">✓</span><div><strong>Выбор специалиста</strong><p>Можно указать предпочтительного мастера или тренера.</p></div></div>
+          <div class="bookingBenefit"><span class="bookingBenefit__icon">✓</span><div><strong>Быстрое подтверждение</strong><p>После отправки заявки администратор свяжется с вами.</p></div></div>
+          <div class="bookingBenefit"><span class="bookingBenefit__icon">☎</span><div><strong>Контакты</strong><p>{{ contact_info.phone }}{% if contact_info.address %}<br>{{ contact_info.address }}{% endif %}</p></div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+{% endblock %}

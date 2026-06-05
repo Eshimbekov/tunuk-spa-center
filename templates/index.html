@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная | Tunuk Spa{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+
+    <section class="hero hero--video" id="top">
+        <video class="heroVideo" autoplay muted loop playsinline>
+            <source src="{% static 'video/video.mp4' %}" type="video/mp4">
+        </video>
+        <div class="heroOverlay" aria-hidden="true"></div>
+
+        <div class="heroContent">
+            <p class="badge badge--dark">Tunuk Spa Center • Premium Wellness</p>
+            <h1 class="heroTitle">{{ page_texts.hero.title }}</h1>
+            <p class="heroSub">{{ page_texts.hero.subtitle }}</p>
+
+            <div class="heroBtns">
+                <a class="btn btn--gold btn--cta" href="{% url 'booking' %}">Записаться</a>
+                <a class="btn btn--ghost btn--dark" href="#services">Смотреть услуги</a>
+            </div>
+
+            <div class="heroMini">
+                <div class="miniItem">
+                    <b>Fitness</b>
+                    <span>современный зал</span>
+                </div>
+                <div class="miniItem">
+                    <b>SPA</b>
+                    <span>сауна и релакс</span>
+                </div>
+                <div class="miniItem">
+                    <b>Massage</b>
+                    <span>восстановление</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcaseSection reveal reveal-left" aria-label="Фотографии пространства">
+        <div class="showcaseHead">
+            <div>
+                <h2 class="h2">Атмосфера Tunuk Spa</h2>
+                <p class="sub">
+                    Листайте фотографии, чтобы почувствовать интерьер, SPA-зону и премиальную атмосферу центра.
+                </p>
+            </div>
+
+            <div class="sliderControls">
+                <button class="sliderBtn" type="button" data-slider-prev="home-showcase" aria-label="Назад">‹</button>
+                <button class="sliderBtn" type="button" data-slider-next="home-showcase" aria-label="Вперёд">›</button>
+            </div>
+        </div>
+
+        <div class="showcaseSlider" id="home-showcase" data-auto-slider>
+            {% for image in gallery_images %}
+            <article class="showcaseCard">
+                <span class="showcaseTag">{{ image.title|default:"Tunuk Spa" }}</span>
+                <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:image.title }}">
+                <div class="showcaseCaption">{{ image.title|default:"Атмосфера Tunuk Spa" }}</div>
+            </article>
+            {% empty %}
+            <article class="showcaseCard">
+                <span class="showcaseTag">Tunuk Spa</span>
+                <img src="{% static 'img/about-history.jpg' %}" alt="Tunuk Spa">
+                <div class="showcaseCaption">Атмосфера центра</div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="statsStrip reveal reveal-up">
+        <div class="statCard">
+            <strong>Premium</strong>
+            <span>wellness-пространство</span>
+        </div>
+        <div class="statCard">
+            <strong>SPA + Fitness</strong>
+            <span>тренировки и восстановление</span>
+        </div>
+        <div class="statCard">
+            <strong>7/7</strong>
+            <span>ежедневно с 08:00 до 22:00</span>
+        </div>
+        <div class="statCard">
+            <strong>Online</strong>
+            <span>быстрая запись за пару минут</span>
+        </div>
+    </section>
+
+    <section class="section sliderSection" id="services">
+        <div class="section__head section__head--row">
+            <div>
+                <h2 class="h2">Услуги</h2>
+                <p class="sub">
+                    Выберите направление для тренировок, отдыха и восстановления в Tunuk Spa Center.
+                </p>
+            </div>
+
+            <div class="sliderControls">
+                <button class="sliderBtn" type="button" data-slider-prev="home-services" aria-label="Назад">‹</button>
+                <button class="sliderBtn" type="button" data-slider-next="home-services" aria-label="Вперёд">›</button>
+            </div>
+        </div>
+
+        <div class="svcGrid svcSlider" id="home-services">
+            {% for service in services_list %}
+            <article class="svcCard svcCard--media reveal reveal-right glow-card">
+                <div class="svcMediaWrap">
+                    <img src="{{ service.display_image_url }}" alt="{{ service.title }}" class="svcMedia">
+                    <span class="svcBadge">Premium service</span>
+                </div>
+
+                <div class="svcBody">
+                    <h3 class="svcTitle">{{ service.title }}</h3>
+                    <p class="svcText">{{ service.description }}</p>
+
+                    <div class="svcActions">
+                        <a href="{% url 'booking' %}" class="btn btn--gold btn--cta">Записаться</a>
+                        <a href="{% url 'services' %}" class="btn btn--ghost">Подробнее</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="teamSection reveal reveal-left">
+    <div class="section__head">
+        <div>
+            <h2 class="h2">Наши специалисты</h2>
+            <p class="sub">Опытные тренеры и мастера восстановления Tunuk Spa Center.</p>
+        </div>
+    </div>
+
+    <div class="teamGrid">
+        {% for specialist in specialists %}
+        <article class="teamCard reveal reveal-up glow-card">
+            <div class="teamPhoto">
+                <img src="{{ specialist.display_photo_url }}" alt="{{ specialist.full_name }}">
+            </div>
+
+            <div class="teamBody">
+                <h3 class="teamName">{{ specialist.full_name }}</h3>
+                <p class="teamRole">{{ specialist.position }}</p>
+
+                {% if specialist.description %}
+                <p class="teamDesc">{{ specialist.description }}</p>
+                {% endif %}
+
+                {% if specialist.experience %}
+                <span class="teamExp">{{ specialist.experience }}+ лет опыта</span>
+                {% endif %}
+            </div>
+        </article>
+        {% empty %}
+        <article class="teamCard reveal reveal-up glow-card">
+            <div class="teamPhoto">
+                <img src="{% static 'img/about-history.jpg' %}" alt="Специалист">
+            </div>
+            <div class="teamBody">
+                <h3 class="teamName">Tunuk Spa</h3>
+                <p class="teamRole">Специалист</p>
+                <p class="teamDesc">Информация появится после добавления сотрудников в админке.</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+    <section class="section advSection">
+        <div class="head">
+            <h2 class="head__title">Преимущества</h2>
+            <div class="head__line"></div>
+        </div>
+
+        <div class="advGrid reveal reveal-up">
+            <article class="adv adv--photo reveal reveal-left glow-card">
+                <img src="{% static 'img/WhatsApp Image 2026-03-03 at 20.06.58.jpeg' %}" alt="Tunuk Spa interior" class="advPhoto">
+                <div class="adv__content">
+                    <div class="adv__top">Оборудование</div>
+                    <div class="adv__text">
+                        Современные тренажёры и SPA-оборудование для полноценного отдыха и прогресса.
+                    </div>
+                </div>
+            </article>
+
+            <article class="adv reveal reveal-right glow-card">
+                <img src="{% static 'img/WhatsApp Image 2026-03-03 at 20.06.58.jpeg' %}" alt="Tunuk Spa interior" class="advPhoto">
+                <div class="adv__content">
+                    <div class="adv__top">Специалисты</div>
+                    <div class="adv__text">
+                        Тренеры и мастера восстановления с опытом и вниманием к деталям.
+                    </div>
+                </div>
+            </article>
+
+            <article class="adv reveal reveal-left glow-card">
+                <img src="{% static 'img/WhatsApp Image 2026-03-03 at 20.06.58.jpeg' %}" alt="Tunuk Spa interior" class="advPhoto">
+                <div class="adv__content">
+                    <div class="adv__top">Комфорт</div>
+                    <div class="adv__text">
+                        Премиальная атмосфера, чистота, эстетика и забота о каждом госте.
+                    </div>
+                </div>
+            </article>
+
+            <article class="adv adv--photo reveal reveal-right glow-card">
+                <img src="{% static 'img/2dfcbeac-25cf-40b7-b6fe-63e581a286b9.jpg' %}" alt="Tunuk Spa logo wall" class="advPhoto">
+                <div class="adv__content">
+                    <div class="adv__top">Локация</div>
+                    <div class="adv__text">
+                        Удобно добираться — центр рядом с вами, в премиальном и узнаваемом месте.
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="reviewsSection reveal reveal-up" id="reviews">
+        <div class="section__head reviewsHead">
+            <div>
+                <h2 class="h2">Отзывы клиентов</h2>
+                <p class="sub">
+                    Что говорят гости Tunuk Spa Center о тренировках, SPA и атмосфере центра.
+                </p>
+            </div>
+            <a href="{% url 'add_review' %}" class="btn btn--gold btn--cta">Добавить отзыв</a>
+        </div>
+
+        <div class="reviewsGrid">
+            {% for review in reviews %}
+            <article class="reviewCard reveal reveal-zoom glow-card">
+                <div class="reviewStars">
+                    {% for _ in "12345" %}
+                        {% if forloop.counter <= review.rating %}
+                            <span>★</span>
+                        {% else %}
+                            <span class="reviewStarMuted">★</span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <p class="reviewText">“{{ review.text }}”</p>
+
+                <div class="reviewMeta">
+                    <strong>{{ review.name }}</strong>
+                    {% if review.city %}
+                    <span>{{ review.city }}</span>
+                    {% endif %}
+                </div>
+            </article>
+            {% empty %}
+            <article class="reviewCard reveal reveal-zoom glow-card">
+                <div class="reviewStars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="reviewText">“Скоро здесь появятся отзывы наших гостей.”</p>
+                <div class="reviewMeta">
+                    <strong>Tunuk Spa</strong>
+                    <span>Джалал-Абад</span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="contact-bigmap-section reveal reveal-up">
+        <div class="contact-bigmap-contact reveal reveal-left">
+            <h2 class="contact-bigmap-title">Контакты</h2>
+            <p class="contact-bigmap-sub">Свяжитесь с нами или запишитесь онлайн</p>
+
+            <div class="contact-bigmap-info">
+                <p>
+                    <strong>Адрес:</strong> {{ contact_info.address }}
+                </p>
+                <p>
+                    <strong>Телефон:</strong> {{ contact_info.phone }}
+                </p>
+                {% if contact_info.email %}
+                <p>
+                    <strong>Email:</strong> {{ contact_info.email }}
+                </p>
+                {% endif %}
+                <p>
+                    <strong>График:</strong> {{ contact_info.working_hours }}
+                </p>
+            </div>
+
+            <div class="contact-bigmap-buttons">
+                <a href="{% url 'booking' %}" class="btn btn--gold btn--cta">Онлайн-запись</a>
+                <a href="{% url 'about' %}" class="btn btn--ghost">О центре</a>
+            </div>
+        </div>
+
+        <div class="contact-bigmap-mapcard reveal reveal-right">
+            <div class="contact-bigmap-top">
+                <div>
+                    <h3 class="contact-bigmap-maptitle">Как нас найти</h3>
+                    <p class="contact-bigmap-maptext">
+                        Tunuk Spa Center находится в удобной локации в Джалал-Абаде.
+                    </p>
+                </div>
+                <a href="{{ contact_info.map_link }}" target="_blank" class="btn btn--gold btn--cta">Открыть карту</a>
+            </div>
+
+            <div class="contact-bigmap-frame">
+                <iframe
+                    src="{{ contact_info.map_embed }}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="contact-bigmap-bottom">
+                <div class="contact-bigmap-chip">
+                    <span>Адрес</span>
+                    <strong>{{ contact_info.address }}</strong>
+                </div>
+                <div class="contact-bigmap-chip">
+                    <span>Режим работы</span>
+                    <strong>{{ contact_info.working_hours }}</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+{% endblock %}

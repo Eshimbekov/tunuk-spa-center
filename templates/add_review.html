@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Добавить отзыв | Tunuk Spa{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="section bookingSection reveal reveal-up">
+    <div class="bookingLayout">
+      <div class="bookingCard reveal reveal-left glow-card">
+        <div class="section__head">
+          <h2 class="h2">Добавить отзыв</h2>
+          <p class="sub">Оставьте отзыв о Tunuk Spa Center. После отправки он появится в разделе отзывов.</p>
+        </div>
+
+        {% if form.errors %}
+        <div style="margin-bottom: 16px; padding: 14px; border-radius: 14px; background: rgba(255, 99, 99, 0.08); border: 1px solid rgba(255, 99, 99, 0.18); color: #8a2d2d;">
+          Пожалуйста, проверьте заполнение формы.
+        </div>
+        {% endif %}
+
+        <form method="post" class="bookingForm">
+          {% csrf_token %}
+
+          <div class="formRow">
+            <div class="formGroup">
+              <label for="{{ form.name.id_for_label }}">Ваше имя</label>
+              {{ form.name }}
+              {% if form.name.errors %}<small style="color:#c0392b;">{{ form.name.errors.0 }}</small>{% endif %}
+            </div>
+            <div class="formGroup">
+              <label for="{{ form.city.id_for_label }}">Город</label>
+              {{ form.city }}
+              {% if form.city.errors %}<small style="color:#c0392b;">{{ form.city.errors.0 }}</small>{% endif %}
+            </div>
+          </div>
+
+          <div class="formGroup">
+            <label for="{{ form.rating.id_for_label }}">Оценка</label>
+            {{ form.rating }}
+            {% if form.rating.errors %}<small style="color:#c0392b;">{{ form.rating.errors.0 }}</small>{% endif %}
+          </div>
+
+          <div class="formGroup">
+            <label for="{{ form.text.id_for_label }}">Отзыв</label>
+            {{ form.text }}
+            {% if form.text.errors %}<small style="color:#c0392b;">{{ form.text.errors.0 }}</small>{% endif %}
+          </div>
+
+          <button type="submit" class="btn btn--gold bookingSubmit">Отправить отзыв</button>
+          <a href="{% url 'index' %}#reviews" class="btn btn--ghost" style="margin-top:12px;">Назад к отзывам</a>
+        </form>
+      </div>
+
+      <aside class="bookingInfo reveal reveal-right glow-card">
+        <div class="bookingInfo__badge">Отзывы</div>
+        <h3 class="bookingInfo__title">Ваше мнение важно</h3>
+        <p class="bookingInfo__text">Отзывы помогают новым клиентам лучше узнать атмосферу и качество сервиса Tunuk Spa Center.</p>
+
+        <div class="bookingBenefits">
+          <div class="bookingBenefit"><span class="bookingBenefit__icon">★</span><div><strong>Оценка</strong><p>Выберите оценку от 1 до 5.</p></div></div>
+          <div class="bookingBenefit"><span class="bookingBenefit__icon">✓</span><div><strong>Сохранение</strong><p>Отзыв сохраняется в базу данных SQLite.</p></div></div>
+          <div class="bookingBenefit"><span class="bookingBenefit__icon">⚙</span><div><strong>Админка</strong><p>Администратор может управлять отзывами через Django Admin.</p></div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+{% endblock %}

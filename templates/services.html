@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Услуги | Tunuk Spa{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="hero servicesHero">
+    <div class="hero__bg"></div>
+    <div class="hero__wrap">
+      <p class="badge">Tunuk Spa Center • Services</p>
+      <h1 class="hero__title">{{ page_texts.hero.title }}</h1>
+      <p class="hero__subtitle">{{ page_texts.hero.subtitle }}</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold btn--cta" href="{% url 'booking' %}">Записаться</a>
+        <a class="btn btn--ghost" href="#list">Смотреть услуги</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="showcaseSection reveal reveal-left" aria-label="Фотографии услуг">
+    <div class="showcaseSlider" id="services-showcase" data-auto-slider>
+  {% for image in gallery_images %}
+  <article class="showcaseCard">
+    <span class="showcaseTag">{{ image.title|default:"Tunuk Spa" }}</span>
+    <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:image.title }}">
+    <div class="showcaseCaption">{{ image.title|default:"Атмосфера центра" }}</div>
+  </article>
+  {% empty %}
+  <article class="showcaseCard">
+    <span class="showcaseTag">Tunuk Spa</span>
+    <img src="{% static 'img/about-history.jpg' %}" alt="Tunuk Spa">
+    <div class="showcaseCaption">Фото центра</div>
+  </article>
+  {% endfor %}
+</div>
+  </section>
+
+  <section class="section sliderSection" id="list">
+    <div class="head servicesHeadRow">
+      <div>
+        <h2 class="head__title">Направления</h2>
+        <p class="muted">Листайте карточки или переходите к записи онлайн.</p>
+      </div>
+      <div class="sliderControls">
+        <button class="sliderBtn" type="button" data-slider-prev="services-slider" aria-label="Назад">‹</button>
+        <button class="sliderBtn" type="button" data-slider-next="services-slider" aria-label="Вперёд">›</button>
+      </div>
+    </div>
+
+    <div class="svc svcSlider reveal reveal-right" id="services-slider">
+      {% for service in services_list %}
+      <article class="svc__card svc__card--media">
+        <div class="svc__mediaWrap">
+          <img src="{{ service.display_image_url }}" alt="{{ service.title }}" class="svc__image">
+          <span class="svc__badge">Signature</span>
+        </div>
+        <div class="svc__body">
+          <h3 class="svc__title">{{ service.title }}</h3>
+          <p class="svc__text">{{ service.description }}</p>
+          <div class="svc__actions">
+            <a class="btn btn--gold btn--cta" href="{% url 'booking' %}">Записаться</a>
+            <a class="btn btn--ghost" href="{% url 'pricing' %}">Тарифы</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta__inner reveal reveal-up">
+      <div>
+        <h2 class="cta__title">Запишитесь онлайн</h2>
+        <p class="cta__text">Выберите услугу, дату и время — администратор подтвердит запись.</p>
+      </div>
+      <a class="btn btn--gold btn--cta" href="{% url 'booking' %}">Открыть форму</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2 class="h2">Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      {% for faq in faqs %}
+      <details>
+        <summary>{{ faq.question }}</summary>
+        <p>{{ faq.answer }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+
+</main>
+{% endblock %}
